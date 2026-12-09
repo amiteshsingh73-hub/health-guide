@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whole-Body Health Guide</title>
+<meta name="claude:search" content="An interactive, searchable health guide covering thirteen body systems, from liver and heart to sleep, breathing, yoga and emotional intelligence. Each system has plain-language biology, root causes, lifestyle steps, treatments with evidence-strength labels and links to trials, supplement cautions and 2024 to 2026 breakthroughs, plus must-know checks, an ideal daily and weekly routine, and a comparison of popular longevity methods. Styled like bold orange, yellow and black social-media explainer slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday explainer, punchy and plain, like the reference carousel
+   IDEA a stack of medical explainer slides turned into one reference book
+   PICTURE the 13-system index as big coloured slide tiles, each with its headline number
+   COLOUR orange-red #ff4b2b leads, yellow #fdc22e supports, near-black and warm paper grounds
+   TYPE Anton condensed display + Inter text
+   LAYOUT orange title band with tile grid; sticky search bar; one section per system */
+:root{color-scheme:light dark;--bg:light-dark(#f1efea,#121212);--ink:light-dark(#171717,#f1efea);--soft:light-dark(#5b5853,#b3aea6);--card:light-dark(#ffffff,#1e1e1e);--line:light-dark(#d9d5cc,#333);--or:#ff4b2b;--orx:light-dark(#c5280c,#ff6a4d);--ye:#fdc22e;--bk:#171717;--pa:#f1efea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--or);color:var(--bk)}
+.top .pill{display:inline-block;background:var(--bk);color:#fff;border-radius:99px;padding:6px 16px;font-weight:800;font-size:14px}
+.top h1{font-size:clamp(44px,7vw,84px);color:#fff;margin:18px 0 6px;text-transform:uppercase}
+.top h1 span{color:var(--bk);display:block;font-size:.62em}
+.lede{font-weight:600;font-size:clamp(16px,1.6vw,19px);max-width:62ch;margin:10px 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,178px),1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;border-radius:16px;padding:14px 14px 16px;min-height:128px;transition:transform .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tile .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:400 15px Anton,sans-serif}
+.tile b{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase}
+.tile small{font-size:13px;font-weight:600;line-height:1.3}
+.t0{background:var(--bk);color:#fff}.t0 .n{background:var(--or)}
+.t1{background:var(--ye);color:var(--bk)}.t1 .n{background:var(--bk);color:#fff}
+.t2{background:var(--pa);color:var(--bk)}.t2 .n{background:var(--bk);color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:var(--bk);color:#fff;padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar input{flex:1 1 220px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid #444;background:#222;color:#fff;min-height:44px}
+.bar input:focus{outline:none;border-color:var(--ye)}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.fl button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:99px;border:2px solid #555;background:transparent;color:#fff;cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--ye);border-color:var(--ye);color:var(--bk)}
+.fl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#count{font-size:13px;color:#bbb;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin-top:14px}
+.ev{display:inline-block;font:700 12px/1 Inter,sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap;vertical-align:2px}
+.ev.s{background:#1d8a4e;color:#fff}.ev.m{background:var(--ye);color:var(--bk)}.ev.e{background:light-dark(#e3dfd6,#3a3a3a);color:var(--ink)}.ev.x{background:var(--or);color:#fff}
+.me{background:var(--bk);color:#f1efea}
+.me h2{font-size:clamp(32px,4.5vw,52px);text-transform:uppercase;color:#fff}
+.me h2 em{font-style:normal;color:var(--ye)}
+.me .sub{color:#c9c4bb;max-width:70ch}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:20px}
+.m{background:#242424;border-radius:16px;padding:16px 18px}
+.m .v{font:400 clamp(28px,3vw,36px)/1 Anton,sans-serif;color:var(--ye)}
+.m.flag .v{color:var(--or)}.m.good .v{color:#5fd391}
+.m h3{font:700 16px Inter,sans-serif;margin:6px 0 4px;color:#fff}
+.m p{margin:4px 0;font-size:15px;color:#d6d1c8}
+.m .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.m .go a{font-size:13px;font-weight:700;background:#333;border-radius:99px;padding:5px 10px;text-decoration:none;color:#fff}
+.m .go a:hover{background:var(--or)}
+.sec{border-top:1px solid var(--line)}
+.sec:nth-of-type(even){background:light-dark(#e9e6df,#171717)}
+.hd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 32px;align-items:end;margin-bottom:22px}
+.lab{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.lab i{font:400 16px Anton,sans-serif;font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--bk);color:#fff;display:grid;place-items:center}
+:root[data-theme=dark] .lab i{background:var(--or)}
+.hd h2{font-size:clamp(34px,4.6vw,56px);text-transform:uppercase;margin-top:12px}
+.hd h2 span{color:var(--orx);display:block}
+.stat{background:var(--ye);color:var(--bk);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.stat .big{font-size:clamp(44px,6vw,68px);white-space:nowrap}
+.stat p{margin:0;font-weight:600;font-size:15px;line-height:1.35}
+.stat a{font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.box{background:var(--card);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+.box h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.box h3.r{color:var(--orx)}
+.box p{margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font-weight:600;font-size:14px}
+.chips span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:7px;vertical-align:1px}
+ul.it{list-style:none;margin:0;padding:0}
+ul.it li{padding:10px 0;border-top:1px solid var(--line)}
+ul.it li:first-child{border-top:0;padding-top:2px}
+ul.it b{font-weight:700}
+ul.it .d{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+ul.it .d a{font-weight:600;color:var(--ink)}
+.wide{grid-column:1/-1}
+.new{background:var(--bk);color:#f1efea;border:0}
+.new h3{color:var(--ye)}
+.new ul.it li{border-color:#333}
+.new ul.it .d{color:#c9c4bb}.new ul.it .d a{color:#fff}
+.warn{background:light-dark(#fff1ed,#2a1612);border-color:light-dark(#f3c2b6,#5a2a20)}
+.hidden{display:none!important}
+.empty{padding:40px 0;font-weight:600;text-align:center}
+.foot{background:var(--or);color:var(--bk);font-weight:500}
+.foot h2{font-size:clamp(30px,4vw,44px);text-transform:uppercase;color:#fff}
+.foot p{max-width:75ch}
+.top-a{font-size:14px;font-weight:700;text-decoration:none;color:var(--soft)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.jump a{background:var(--bk);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:99px;padding:9px 14px;min-height:40px}
+.jump a:hover{background:#fff;color:var(--bk)}
+.xh{margin-bottom:20px;max-width:900px}
+.xh h2{font-size:clamp(34px,4.6vw,56px);text-transform:uppercase}
+.xh h2 span{color:var(--orx);display:block}
+.xh p{color:var(--soft);font-size:17px}
+.xsec{border-top:1px solid var(--line)}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-bottom:18px}
+.targets div{background:var(--ye);color:var(--bk);border-radius:14px;padding:12px 14px}
+.targets b{display:block;font:400 clamp(24px,2.6vw,32px)/1.05 Anton,sans-serif;white-space:nowrap}
+.targets span{font-size:14px;font-weight:600;line-height:1.3;display:block;margin-top:4px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched time{font:400 26px/1 Anton,sans-serif;color:var(--orx);white-space:nowrap}
+.sched b{display:block}
+.sched span{color:var(--soft);font-size:15px}
+.dayw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-top:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:700;border-top:0}
+td b{font-weight:700}
+.meth td:first-child{font-weight:800;white-space:nowrap}
+.vd{display:inline-block;font:700 12px/1 Inter,sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.vd.g{background:#1d8a4e;color:#fff}.vd.y{background:var(--ye);color:var(--bk)}.vd.r{background:var(--or);color:#fff}
+.red{background:var(--bk);color:#f1efea;border:0}
+.red h3{color:var(--or)}
+.red ul.it li{border-color:#333}.red ul.it .d{color:#c9c4bb}
+@media(max-width:820px){.hd,.grid,.dayw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--soft)}.meth td:first-child{white-space:normal;font-size:18px}}
+@media(max-width:600px){.bar{position:static}.stat{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+@media print{.bar,.top-a{display:none}.sec,.box,.m{break-inside:avoid}body{background:#fff}.band{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top band">
+<div class="wrap">
+<span class="pill">The whole-body update · 2024–2026</span>
+<h1>Your body, system by system<span>What works, how strong the proof is</span></h1>
+<p class="lede">Thirteen systems, each as a short explainer: the biology, the root causes, lifestyle first, then treatments with real trial numbers, supplement cautions and the newest breakthroughs. Every claim carries an evidence label and a link.</p>
+<nav class="jump" aria-label="Guide parts"><a href="#essentials">Must-knows for everyone</a><a href="#day">Ideal day and week</a><a href="#methods">Attia, Johnson, Peat and others compared</a><a href="#extras">Low-harm extras</a></nav>
+<nav class="tiles" id="tiles" aria-label="Body systems"></nav>
+<div class="key" style="color:#171717"><span><span class="ev s">Strong</span> guideline, meta-analysis of RCTs, or large outcome RCT</span><span><span class="ev m">Moderate</span> one or a few RCTs, or consistent cohorts</span><span><span class="ev e" style="background:#f1efea;color:#171717">Early</span> small trials, observational, mechanism</span><span><span class="ev x" style="background:#171717">Caution</span> risk or interaction</span></div>
+</div>
+</header>
+<div class="bar">
+<div class="wrap">
+<input id="q" type="search" placeholder="Search: ALT, platelets, creatine, sleep apnea, pranayama…" aria-label="Search the guide">
+<div class="fl" id="fl" role="group" aria-label="Filter by evidence">
+<button data-f="all" aria-pressed="true">All</button>
+<button data-f="s" aria-pressed="false">Strong only</button>
+<button data-f="new" aria-pressed="false">2024–26 news</button>
+</div>
+<span id="count" aria-live="polite"></span>
+</div>
+</div>
+<section class="xsec band" id="essentials" data-x>
+<div class="wrap">
+<div class="xh"><h2>Must-knows for everyone<span>The few things that matter most</span></h2>
+<p>Across large studies, five habits explain most of the gap in healthy years: not smoking, regular activity, a healthy diet, healthy weight and little or no alcohol. Women who followed all five lived about 14 years longer and men about 12 years longer than those who followed none.
+ <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Li%20impact%20of%20healthy%20lifestyle%20factors%20life%20expectancy%20Circulation%202018" target="_blank" rel="noopener">Li, Circulation 2018</a></p></div>
+<div class="cols3">
+<div class="box"><h3>The big five</h3><ul class="it">
+<li><span class="ev s">Strong</span> <b>Never smoke or vape</b><span class="d">Quitting at any age adds years; before 40 it removes about 90% of the excess risk.</span></li>
+<li><span class="ev s">Strong</span> <b>Move daily, lift twice a week</b><span class="d">See the Exercise and Muscles sections.</span></li>
+<li><span class="ev s">Strong</span> <b>Eat mostly whole foods</b><span class="d">Ultra-processed food was linked to 32 harmful outcomes, with the most convincing evidence for heart death, type 2 diabetes and anxiety. <a href="https://pubmed.ncbi.nlm.nih.gov/38688162/" target="_blank" rel="noopener">Lane, BMJ 2024</a></span></li>
+<li><span class="ev s">Strong</span> <b>Keep waist below half your height</b><span class="d">For Indian men, waist under 90 cm. Waist predicts risk better than BMI.</span></li>
+<li><span class="ev s">Strong</span> <b>Alcohol: less is better, none is best</b><span class="d">WHO says no level is safe for cancer risk. It also raises BP, ALT and triglycerides, and lowers HRV and sleep quality.</span></li>
+</ul></div>
+<div class="box"><h3>Checks for adults</h3><ul class="it">
+<li><b>Every year</b><span class="d">BP, weight and waist, HbA1c, lipids with apoB, liver enzymes, kidney (eGFR plus urine ACR), CBC. Dental cleaning every 6 to 12 months.</span></li>
+<li><b>Once in life</b><span class="d">Lipoprotein(a); hepatitis B and C; HIV.</span></li>
+<li><b>From 40 to 45</b><span class="d">Eye exam every 1 to 2 years; colorectal cancer screening from 45 (stool test or colonoscopy); hearing baseline.</span></li>
+<li><b>Skin and mouth</b><span class="d">Look at your moles and mouth monthly. Oral cancer is common in India, especially with tobacco or areca nut.</span></li>
+<li><b>Vaccines</b><span class="d">Flu yearly; tetanus every 10 years; hepatitis B if not immune; HPV up to 45 on advice; shingles from 50; pneumococcal and RSV by age.</span></li>
+</ul></div>
+<div class="box red"><h3>Never ignore</h3><ul class="it">
+<li><b>Chest pain, pressure or breathlessness at rest</b><span class="d">Call 112 or go to an emergency room.</span></li>
+<li><b>Face droop, arm weakness, slurred speech</b><span class="d">Stroke (FAST). Every minute counts: call 112.</span></li>
+<li><b>Black or bloody stool, vomiting blood</b><span class="d">Especially with low platelets or liver disease.</span></li>
+<li><b>Unexplained weight loss, a lump, a sore that won't heal for 3 weeks</b></li>
+<li><b>Thoughts of self-harm</b><span class="d">Tele-MANAS (India): 14416, free, 24 hours.</span></li>
+</ul></div>
+<div class="box"><h3>Mind and meaning</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Close relationships</b><span class="d">The 85-year Harvard Study of Adult Development found relationship quality the strongest predictor of healthy ageing and happiness.</span></li>
+<li><span class="ev m">Moderate</span> <b>Purpose</b><span class="d">A strong sense of purpose is linked to lower death and heart risk in cohorts.</span></li>
+<li><span class="ev s">Strong</span> <b>Get help early</b><span class="d">Therapy for anxiety or low mood works best before it becomes chronic.</span></li>
+</ul></div>
+<div class="box"><h3>Safety</h3><ul class="it">
+<li><span class="ev s">Strong</span> <b>Helmet and seat belt, every time</b><span class="d">Road injury is a leading cause of death for adults under 50 in India.</span></li>
+<li><span class="ev m">Moderate</span> <b>Sun protection</b><span class="d">Shade and SPF for long outdoor hours; short daily daylight is still good.</span></li>
+<li><span class="ev s">Strong</span> <b>Check medicines and supplements together</b><span class="d">Keep one updated list and show it at every visit.</span></li>
+</ul></div>
+<div class="box"><h3>Gut and food basics</h3><ul class="it">
+<li><span class="ev s">Strong</span> <b>30 g fibre a day</b><span class="d">Dal, rajma, chana, vegetables, whole grains, fruit, seeds.</span></li>
+<li><span class="ev m">Moderate</span> <b>Fermented foods daily</b><span class="d">In a 10-week trial, 6 servings a day raised gut microbe diversity and lowered 19 inflammatory markers. Curd, buttermilk, idli, kanji count. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Wastyk%20gut-microbiota-targeted%20diets%20modulate%20human%20immune%20status%20Cell%202021" target="_blank" rel="noopener">Wastyk, Cell 2021</a></span></li>
+<li><span class="ev s">Strong</span> <b>Nuts and olive or mustard oil over ghee and vanaspati</b><span class="d">PREDIMED: about 30% fewer heart events with a Mediterranean diet plus olive oil or nuts.</span></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="xsec band" id="day" data-x style="background:light-dark(#e9e6df,#171717)">
+<div class="wrap">
+<div class="xh"><h2>The ideal day<span>Built from the evidence, not a guru</span></h2>
+<p>A template for a working adult. Adjust times to your shift; what matters is the order, the light and the regularity. Daily targets first.</p></div>
+<div class="targets">
+<div><b>7–9 h</b><span>sleep, same wake time ±30 min</span></div>
+<div><b>7–10k</b><span>steps a day</span></div>
+<div><b>150+ min</b><span>easy cardio a week</span></div>
+<div><b>2–3×</b><span>strength sessions a week</span></div>
+<div><b>1.2–1.6 g/kg</b><span>protein a day</span></div>
+<div><b>30 g</b><span>fibre, 5+ portions veg and fruit</span></div>
+<div><b>10–30 min</b><span>outdoor morning light</span></div>
+<div><b>0–1</b><span>alcoholic drinks a week, ideally none</span></div>
+</div>
+<div class="dayw">
+<div class="box"><h3>A day, hour by hour</h3><ol class="sched">
+<li><time>6:00</time><div><b>Wake at the same time every day</b><span>Water. No phone for the first 20 minutes if you can.</span></div></li>
+<li><time>6:15</time><div><b>Outdoor light, 10 to 30 minutes</b><span>A walk outside. Morning daylight sets the body clock, helps you fall asleep earlier and lifts mood. Longer on cloudy days.</span></div></li>
+<li><time>6:45</time><div><b>Training slot, 45 to 60 minutes</b><span>Strength, Zone 2 or intervals by the weekly plan. Morning or evening both work; consistency matters more.</span></div></li>
+<li><time>8:00</time><div><b>Protein-first breakfast, 30 g or more</b><span>Eggs, paneer or tofu bhurji, besan or moong chilla, Greek curd with fruit and nuts. Coffee or tea now, not after 1 pm.</span></div></li>
+<li><time>9:00</time><div><b>Deep work in 60 to 90 minute blocks</b><span>Stand or walk 3 to 5 minutes every 30 to 45 minutes. Take calls walking.</span></div></li>
+<li><time>13:00</time><div><b>Lunch on the plate model</b><span>Half vegetables and salad, a quarter dal, chicken, fish or paneer, a quarter whole grain such as 1 to 2 rotis or a small cup of rice. Curd on the side.</span></div></li>
+<li><time>13:30</time><div><b>10 to 15 minute walk</b><span>Blunts the after-meal sugar spike.</span></div></li>
+<li><time>15:30</time><div><b>Reset: 5 minutes of cyclic sighing or 10 to 20 minutes of yoga nidra</b><span>Instead of a third coffee or a sugary snack.</span></div></li>
+<li><time>17:30</time><div><b>Second movement or yoga slot</b><span>Yoga with pranayama, a walk or sport with friends.</span></div></li>
+<li><time>19:00</time><div><b>Dinner, 3 hours or more before bed</b><span>Lighter than lunch, same plate model. Fruit if you want something sweet.</span></div></li>
+<li><time>20:00</time><div><b>People time, work off</b><span>Family, friends, a call. Dim, warm lights; screens on night mode.</span></div></li>
+<li><time>21:15</time><div><b>Wind down</b><span>10 minutes of resonance breathing, then a 3-line journal: one feeling named, one thing that went well, one thing to let go.</span></div></li>
+<li><time>22:00</time><div><b>Lights out</b><span>Cool, dark, quiet room; phone outside the bedroom.</span></div></li>
+</ol></div>
+<div>
+<div class="box"><h3>The week</h3><div class="tw"><table class="stack"><thead><tr><th>Day</th><th>Main session</th><th>Also</th></tr></thead><tbody>
+<tr><td><b>Mon</b></td><td>Strength, full body, 45 min</td><td>Daily steps</td></tr>
+<tr><td><b>Tue</b></td><td>Zone 2 cardio, 45 to 60 min (you can talk, not sing)</td><td>Yoga 20 min</td></tr>
+<tr><td><b>Wed</b></td><td>Intervals: 4 × 4 min hard, 3 min easy</td><td>Mobility</td></tr>
+<tr><td><b>Thu</b></td><td>Strength, full body, 45 min</td><td>Daily steps</td></tr>
+<tr><td><b>Fri</b></td><td>Yoga with pranayama, 60 min</td><td>Zone 2 walk</td></tr>
+<tr><td><b>Sat</b></td><td>Long Zone 2: hike, cycle, swim, 60 to 90 min</td><td>Strength top-up optional</td></tr>
+<tr><td><b>Sun</b></td><td>Rest or easy walk in nature</td><td>Plan meals, prep protein</td></tr>
+</tbody></table></div></div>
+<div class="box" style="margin-top:14px"><h3>Light, the forgotten nutrient</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Bright days, dark nights</b><span class="d">In 86,000 UK Biobank adults, brighter days and darker nights were each linked to lower risk of depression and anxiety. Light at night was linked to higher risk. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Burns%20day%20and%20night%20light%20exposure%20psychiatric%20disorders%20Nature%20Mental%20Health%202023" target="_blank" rel="noopener">Burns, Nat Ment Health 2023</a></span></li>
+<li><span class="ev m">Moderate</span> <b>Under 10 lux in the bedroom</b><span class="d">Blackout curtains; no standby lights.</span></li>
+</ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="xsec band" id="methods" data-x>
+<div class="wrap">
+<div class="xh"><h2>The famous methods compared<span>What the evidence actually backs</span></h2>
+<p>Each approach mixes solid science with personal experiment. The labels show which parts rest on trials. Biological-age clocks used by some of these programmes are research tools; a change in a clock is not yet proof of longer life.</p></div>
+<div class="tw"><table class="stack meth"><thead><tr><th>Approach</th><th>Core idea</th><th>Backed by good evidence</th><th>Unproven or risky</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Peter Attia (Outlive)</td><td>Prevent the four killers early (heart disease, cancer, dementia, metabolic disease). Train for the decades ahead: Zone 2, VO2max, strength, stability. Emotional health counts.</td><td>Fitness and strength as longevity drivers; lowering apoB early; high protein for muscle; sleep and mental health focus.</td><td>Very aggressive screening (whole-body MRI finds harmless spots that lead to more tests); glucose monitors for people without diabetes; drug use for longevity.</td><td><span class="vd g">Mostly sound</span></td></tr>
+<tr><td>Bryan Johnson (Blueprint)</td><td>Measure everything, follow a strict algorithm: plant-heavy fixed meals, early dinner, very regular sleep, daily exercise, about 100 pills, many therapies.</td><td>The base layer: regular early sleep, daily exercise, no alcohol, whole plant foods, olive oil, early last meal.</td><td>Most of the pill stack and treatments (plasma exchange, gene therapy) are untested in healthy people. He stopped rapamycin in late 2024, reporting skin infections and worse lipid, glucose and heart-rate readings. Costly; n = 1.</td><td><span class="vd y">Copy the basics only</span></td></tr>
+<tr><td>Ray Peat</td><td>Pro-metabolic eating: sugar from fruit, juice and milk; avoid polyunsaturated seed oils; support thyroid and progesterone; lots of dairy.</td><td>Eating enough, fruit, dairy protein, avoiding chronic dieting stress.</td><td>Seed-oil avoidance conflicts with RCT data: replacing saturated fat with polyunsaturated fat lowers heart events (Cochrane), and higher linoleic acid levels are linked to lower heart risk. High sugar and juice can raise liver fat and triglycerides. Self-dosing thyroid or hormones is dangerous.</td><td><span class="vd r">Not advised, especially with raised liver enzymes</span></td></tr>
+<tr><td>Andrew Huberman</td><td>Neuroscience-based tools: morning light, breathing, NSDR, cold and heat, focus routines.</td><td>Morning light, regular sleep, exercise, cyclic sighing (his lab's own RCT).</td><td>Many supplement suggestions and sponsor products lack trials; some podcast claims go beyond the data.</td><td><span class="vd g">Behaviours good</span> <span class="vd y">pills mixed</span></td></tr>
+<tr><td>Valter Longo</td><td>Longevity diet (mostly plants and fish, lower protein before 65) plus a 5-day fasting-mimicking diet a few times a year.</td><td>Plant-rich pescatarian pattern. Small trials: 3 FMD cycles lowered weight, BP and some markers, and a 2024 analysis estimated biological age about 2.5 years lower.</td><td>Low protein can cost muscle in active or older adults. FMD trials are small and linked to the developer's company. Fasting with BP medicine needs a doctor.</td><td><span class="vd y">Promising</span></td></tr>
+<tr><td>David Sinclair</td><td>Ageing as lost epigenetic information; NAD boosters (NMN, NR) and resveratrol to activate sirtuins.</td><td>The research questions are serious.</td><td>Human trials of NMN and NR raise NAD but show small or no health effects; resveratrol has no consistent human benefit. Several of his public claims have been criticised by peers.</td><td><span class="vd r">Skip the pills</span></td></tr>
+<tr><td>Blue Zones</td><td>Lessons from long-lived communities: plants and beans, natural movement, purpose, family, moderate eating, community.</td><td>Each element matches trial or cohort evidence elsewhere.</td><td>Some record-age claims in these regions have been questioned. Wine habit is not a reason to drink.</td><td><span class="vd g">Sound principles</span></td></tr>
+<tr><td>Ayurveda routine (dinacharya)</td><td>Early rising, regular meal times, largest meal at midday, yoga and pranayama, seasonal eating.</td><td>Regular timing, midday main meal, early dinner, yoga and breathing all have supporting trials.</td><td>Some herbal and rasa (metal-containing) preparations have caused lead poisoning and liver injury. Check every product with your doctor.</td><td><span class="vd g">Routine good</span> <span class="vd r">herbs careful</span></td></tr>
+</tbody></table></div>
+<div class="cols3" style="margin-top:14px">
+<div class="box"><h3>Longevity drugs: where they stand</h3><ul class="it">
+<li><span class="ev e">Early</span> <b>Rapamycin</b><span class="d">PEARL (1 year, low dose, 114 adults): safe, small gains in lean mass and wellbeing in women; main goal not met. Not for self-use. <a href="https://aging-us.com/article/206235" target="_blank" rel="noopener">Aging 2025</a></span></li>
+<li><span class="ev x">Caution</span> <b>Metformin for healthy people</b><span class="d">TAME trial still not complete. In MASTERS, metformin blunted muscle gains from strength training in older adults.</span></li>
+<li><span class="ev x">Caution</span> <b>Testosterone, peptides, growth hormone</b><span class="d">Only for a proven deficiency, under a specialist. Peptides like BPC-157 are unapproved.</span></li>
+</ul></div>
+<div class="box"><h3>What actually slowed ageing clocks in trials</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Omega-3, 1 g a day</b><span class="d">DO-HEALTH (777 adults 70+, 3 years): slowed several DNA-methylation clocks by about 3 months; adding vitamin D and home exercise added to it. <a href="https://pubmed.ncbi.nlm.nih.gov/39900648/" target="_blank" rel="noopener">Nature Aging 2025</a></span></li>
+<li><span class="ev m">Moderate</span> <b>Mild calorie restriction</b><span class="d">CALERIE: about 12% fewer calories for 2 years slowed the DunedinPACE ageing rate by 2 to 3%. <a href="https://news.columbia.edu/news/calorie-restriction-slows-pace-aging-healthy-adults" target="_blank" rel="noopener">Nature Aging 2023</a></span></li>
+<li><span class="ev e">Early</span> <b>Fasting-mimicking diet</b><span class="d">See Longo above.</span></li>
+</ul></div>
+<div class="box warn"><h3 class="r">Skip these</h3><ul class="it">
+<li><b>Young-plasma infusions</b><span class="d">FDA warned against them in 2019.</span></li>
+<li><b>Whole-body MRI as a routine check</b><span class="d">Frequent false alarms; no proven survival benefit.</span></li>
+<li><b>Mega-dose vitamin stacks</b><span class="d">High-dose beta-carotene and vitamin E raised harms in trials.</span></li>
+<li><b>Carnivore and extreme keto long term</b><span class="d">Often raise LDL and apoB sharply.</span></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="xsec band" id="extras" data-x style="background:light-dark(#e9e6df,#171717)">
+<div class="wrap">
+<div class="xh"><h2>Promising and low-harm<span>Worth adding once the basics are in place</span></h2>
+<p>These have reasonable evidence and little downside for most healthy adults. Check with your doctor if you are on medicines.</p></div>
+<div class="cols3">
+<div class="box"><h3>Heat and cold</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Sauna 2 to 4 times a week, 15 to 20 minutes</b><span class="d">Finnish men using a sauna 4 to 7 times a week had about 40% lower death risk than once-a-week users (observational); also lowers BP short term. Hydrate; avoid with alcohol. Check first if your BP runs low.</span></li>
+<li><span class="ev e">Early</span> <b>Cold showers or 1 to 3 minute cold plunges</b><span class="d">Meta-analysis: less stress for up to 12 hours and better sleep and quality of life; avoid for 4 to 6 hours after strength training, since it blunts muscle gains. Check first if you have heart disease. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10989710/" target="_blank" rel="noopener">PLOS One 2024</a></span></li>
+</ul></div>
+<div class="box"><h3>Nervous system</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Yoga nidra or NSDR, 10 to 20 minutes</b><span class="d">Lowers stress and BP in small trials; a good afternoon reset.</span></li>
+<li><span class="ev m">Moderate</span> <b>Loving-kindness meditation</b><span class="d">Raises positive emotion and empathy, a core of EQ.</span></li>
+<li><span class="ev m">Moderate</span> <b>Two hours a week in nature</b><span class="d">In 20,000 people, 120 minutes a week was the threshold for better health and wellbeing (observational).</span></li>
+</ul></div>
+<div class="box"><h3>Food upgrades</h3><ul class="it">
+<li><span class="ev s">Strong</span> <b>A daily handful of nuts</b><span class="d">Lower heart risk in trials and cohorts.</span></li>
+<li><span class="ev m">Moderate</span> <b>Green tea as a drink</b><span class="d">Fine; concentrated green tea extract pills can injure the liver.</span></li>
+<li><span class="ev m">Moderate</span> <b>A cup of beans or dal daily</b><span class="d">A common thread in long-lived populations.</span></li>
+<li><span class="ev s">Strong</span> <b>Creatine 3 to 5 g a day</b><span class="d">With strength training; see the Muscles section.</span></li>
+</ul></div>
+<div class="box"><h3>Social and purpose</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Volunteering, group exercise, dance</b><span class="d">Combine movement, purpose and connection.</span></li>
+<li><span class="ev m">Moderate</span> <b>Gratitude journaling, 3 lines</b><span class="d">Small, consistent gains in wellbeing in trials.</span></li>
+</ul></div>
+<div class="box"><h3>Measure, don't obsess</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Track a few numbers monthly</b><span class="d">Home BP, waist, resting heart rate, HRV trend, VO2max estimate, grip strength.</span></li>
+<li><span class="ev e">Early</span> <b>Wearable data is a trend tool</b><span class="d">Use 4-week averages; single nights are noisy.</span></li>
+</ul></div>
+<div class="box"><h3>Dental</h3><ul class="it">
+<li><span class="ev m">Moderate</span> <b>Floss daily, scale and clean every 6 to 12 months</b><span class="d">Gum disease is linked to heart disease and diabetes control.</span></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<main id="main"></main>
+<p class="empty hidden" id="none">Nothing matches that search. Try a simpler word, such as liver or BP.</p>
+<footer class="foot band">
+<div class="wrap">
+<h2>Not medical advice</h2>
+<p>This guide summarises published research for education. It does not diagnose or treat anything. Do not start, stop or change a medicine or supplement without your doctor. Drug names and approvals are mainly US FDA and may differ in India. Trial numbers are from the linked sources, checked in December 2026; science moves, so re-check before acting.</p>
+<p>Style inspired by the @theliverdr liver-update carousel. To save as PDF, use your browser's Print, then Save as PDF: the print layout shows every section.</p>
+</div>
+</footer>
+<script>
+{
+const pm=q=>"https://pubmed.ncbi.nlm.nih.gov/?term="+encodeURIComponent(q);
+const L=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+// item: [evidence s|m|e|x, title, detail, [linkText,url]?]
+const S=[
+{id:"liver",name:"Liver",hook:"Fatty liver: 1 in 3 adults",h:["Fatty liver is reversible.","Weight is the main lever."],
+stat:["10%","weight loss resolved liver inflammation in about 9 in 10 people with biopsy-proven fatty liver, and shrank scarring in 45%.",L("Vilar-Gomez, Gastroenterology 2015",pm("Vilar-Gomez weight loss NASH resolution 2015 Gastroenterology"))],
+bio:"The liver does over 500 jobs: it stores sugar, packages fat, makes clotting proteins and clears drugs and alcohol. When it stores too much fat (MASLD, the new name for NAFLD), some people develop inflammation (MASH) and scarring (fibrosis). Fibrosis stage, not fat, predicts long-term risk. ALT is an enzyme that leaks out of stressed liver cells.",
+causes:["Belly fat and insulin resistance","Alcohol","Sugary drinks, refined carbs","High BP, high triglycerides","Hepatitis B or C","Herbal and gym supplements","Some medicines"],
+life:[["s","Lose 7 to 10% of body weight","5% cuts liver fat; 7 to 10% resolves inflammation; 10% or more can reverse scarring. EASL-EASD-EASO 2024 guideline.",["Guideline 2024",pm("EASL-EASD-EASO clinical practice guidelines MASLD 2024")]],
+["s","Exercise, even without weight loss","About 150 minutes a week of moderate-to-vigorous activity roughly doubles the odds of a meaningful liver-fat drop (meta-analysis of RCTs).",["Stine, Am J Gastroenterol 2023",pm("Stine exercise dose liver fat meta-analysis 2023")]],
+["m","Mediterranean-style eating","More vegetables, legumes, nuts, olive oil, fish; fewer sugary drinks and ultra-processed foods. Recommended by EASL and AASLD.",null],
+["m","Cut alcohol, ideally to zero if there is any scarring","In MASLD, even moderate drinking speeds fibrosis.",null],
+["e","Coffee, 2 to 3 cups a day","Linked to less fibrosis in large cohorts; not a treatment on its own.",null]],
+tx:[["s","Semaglutide (Wegovy) for MASH stage F2 to F3","ESSENCE trial: inflammation resolved in 62.9% vs 34.3% on placebo; scarring improved in 36.8% vs 22.4%. FDA approved for MASH in August 2025.",["NEJM 2025",pm("Sanyal semaglutide MASH ESSENCE N Engl J Med 2025")]],
+["s","Resmetirom (Rezdiffra), first MASH pill, 2024","MAESTRO-NASH: MASH resolution 26 to 30% vs 10%; fibrosis better in 24 to 26% vs 14%. Only for confirmed F2 to F3, not for simple fatty liver.",["NEJM 2024",pm("Harrison resmetirom MAESTRO-NASH N Engl J Med 2024")]],
+["m","Pioglitazone or vitamin E (specialist choice)","Both improved MASH in the PIVENS trial. Vitamin E 800 IU is for biopsy-proven MASH without diabetes, and carries long-term risks.",["PIVENS, NEJM 2010",pm("PIVENS pioglitazone vitamin E nonalcoholic steatohepatitis")]]],
+tests:"FIB-4 score from routine bloods, then elastography (FibroScan) if FIB-4 is 1.3 or above. Note: FIB-4 divides by platelet count, so low platelets push the score up. Also hepatitis B and C screening once.",
+supp:[["x","Herbal and gym products are a top cause of drug-induced liver injury","Green tea extract, ashwagandha, high-dose turmeric, garcinia, anabolic steroids and multi-herb blends all have case reports. Stop and tell your doctor if ALT rises.",["LiverTox, NIH",pm("herbal dietary supplement induced liver injury review")]],
+["e","Milk thistle (silymarin)","Safe but RCTs are inconsistent; no proven effect on fibrosis.",null],
+["x","Liver detox teas and cleanses","No evidence of benefit; some have caused injury.",null]],
+news:[["Efruxifermin may reverse cirrhosis","SYMMETRY phase 2b: 39% saw cirrhosis regress at 96 weeks vs 15% on placebo. Phase 3 under way.",["NEJM 2025",pm("efruxifermin compensated cirrhosis MASH N Engl J Med")]],
+["Next wave","Survodutide and retatrutide sharply cut liver fat; lanifibranor and denifanstat pills are in phase 3.",null],
+["Wegovy gets a liver label","August 2025: first GLP-1 approved for MASH with moderate to advanced scarring.",null]]},
+
+{id:"heart",name:"Heart and BP",hook:"Every 10 mmHg counts",h:["Pressure and particles","drive most heart attacks."],
+stat:["20%","fewer major heart and stroke events for every 10 mmHg drop in systolic BP, across 123 trials.",L("Ettehad, Lancet 2016",pm("Ettehad blood pressure lowering meta-analysis Lancet 2016"))],
+bio:"Arteries are damaged slowly by three things: LDL-carrying particles (measured as LDL-C or apoB) that lodge in the artery wall, high pressure that injures the lining, and inflammation. Plaque builds silently from the 20s. South Asians get heart disease earlier and at lower weights.",
+causes:["High BP","High LDL / apoB","Lipoprotein(a), genetic, 1 in 5 people","Smoking","Diabetes, insulin resistance","Inactivity","Poor sleep, sleep apnea","Chronic stress"],
+life:[["s","Less salt, more potassium","Salt substitute (75% sodium, 25% potassium) cut stroke 14% and deaths 12% in 21,000 people (SSaSS). Check with your doctor first if you have kidney disease or take potassium-raising BP drugs.",["NEJM 2021",pm("Neal salt substitution stroke SSaSS N Engl J Med 2021")]],
+["s","DASH-style eating","Fruit, vegetables, low-fat dairy, nuts, less salt: about 11 mmHg lower systolic in people with hypertension.",["DASH-Sodium, NEJM 2001",pm("Sacks DASH sodium N Engl J Med 2001")]],
+["s","Isometric exercise works best for BP","Wall squats and handgrip: about 8/4 mmHg lower, the largest drop of any exercise type in a 270-trial network meta-analysis. Aerobic and HIIT also help.",["Edwards, BJSM 2023","https://bjsm.bmj.com/content/57/20/1317"]],
+["m","Lose weight","About 1 mmHg lower for each kg lost.",null],
+["s","Measure at home","Validated upper-arm cuff, seated 5 minutes, two readings morning and evening for 7 days before each clinic visit.",null]],
+tx:[["s","2025 ACC/AHA BP guideline","Aim for below 130/80 for most adults; uses the new PREVENT calculator; treat stage 1 earlier if lifestyle fails in 3 to 6 months.",["ACC summary","https://www.acc.org/Latest-in-Cardiology/Articles/2025/10/01/01/New-in-Clinical-Guidance-HBP"]],
+["s","Statins and LDL lowering","Every 1 mmol/L (39 mg/dL) lower LDL cuts major vascular events by about 22%.",["CTT, Lancet 2010",pm("Cholesterol Treatment Trialists more intensive lowering LDL Lancet 2010")]],
+["s","Semaglutide in overweight people with heart disease","SELECT: 20% fewer heart attacks, strokes and cardiac deaths, even without diabetes.",["NEJM 2023",pm("Lincoff semaglutide cardiovascular outcomes obesity without diabetes SELECT")]]],
+tests:"Lipid profile plus apoB; lipoprotein(a) once in life; hs-CRP repeated when well; home BP log; urine albumin (ACR) and eGFR yearly on BP medicine. Coronary calcium score if risk is borderline.",
+supp:[["x","Fish oil capsules","Over-the-counter omega-3 did not prevent heart events in most trials and slightly raises atrial fibrillation risk. The prescription EPA (icosapent ethyl) is a different product.",["AF meta-analysis",pm("omega-3 fatty acids atrial fibrillation risk meta-analysis Circulation 2021")]],
+["x","Red yeast rice","Contains a natural statin with uncontrolled dose; a 2024 Japanese product was linked to kidney deaths.",null],
+["e","Garlic, beetroot juice","Small BP drops in short trials.",null]],
+news:[["Lp(a) lowering is not yet proof","Lp(a)HORIZON, Nov 2026: pelacarsen cut Lp(a) 78% but did not reduce heart events. Other Lp(a) drugs are still being tested.",["AHA 2026","https://newsroom.heart.org/news/lp-a-horizon-trial-lp-a-fell-by-78-but-cardiovascular-outcomes-unexpectedly-neutral"]],
+["New BP drug classes","Baxdrostat (aldosterone synthase blocker) lowered hard-to-treat BP by about 9 to 10 mmHg vs placebo in 2025; zilebesiran is a twice-yearly BP injection in trials.",["BaxHTN, NEJM 2025",pm("baxdrostat uncontrolled resistant hypertension BaxHTN")]],
+["Oral CETP inhibitor","Obicetrapib lowers LDL about a third on top of statins; outcome trial pending.",null]]},
+
+{id:"lungs",name:"Lungs",hook:"Peak at 25, then protect",h:["Lung function peaks at 25.","Protect what you have."],
+stat:["5×","lower death risk in the fittest people compared with the least fit, the strongest link of any risk factor studied in 122,000 treadmill tests.",L("Mandsager, JAMA Netw Open 2018",pm("Mandsager cardiorespiratory fitness long-term mortality JAMA Network Open 2018"))],
+bio:"About 400 million air sacs give a gas-exchange surface the size of a tennis court. Lung function peaks in the mid 20s and then falls slowly; smoking, pollution and inactivity make it fall faster. Your breathing muscles, especially the diaphragm, can be trained like any muscle.",
+causes:["Smoking and vaping","Air pollution, PM2.5","Cooking smoke, dust at work","Asthma, allergies","Inactivity, obesity","Repeated chest infections"],
+life:[["s","Quit smoking, with help","Varenicline plus nicotine replacement gives the best quit rates; cytisine is a cheaper, effective option.",["Cochrane",pm("Cochrane pharmacological interventions smoking cessation network meta-analysis")]],
+["m","Air quality habits","On poor AQI days: N95 mask outdoors, HEPA purifier in the bedroom, exercise indoors.",null],
+["s","Vaccines","Yearly flu; pneumococcal and RSV by age and risk.",null],
+["m","Aerobic training","Raises VO2max, the strongest fitness predictor of long life.",null]],
+tx:[["s","Pulmonary rehabilitation (for lung disease)","Supervised exercise plus education improves breathlessness, exercise capacity and quality of life in COPD.",["Cochrane 2015",pm("McCarthy pulmonary rehabilitation COPD Cochrane 2015")]],
+["m","Inspiratory muscle training","30 breaths a day against resistance strengthens breathing muscles; also lowers BP (see Breathing).",null]],
+tests:"Spirometry if breathless or a smoker. Usually not needed if you are a healthy non-smoker.",
+supp:[["e","N-acetylcysteine","May cut COPD flare-ups modestly at high dose; no benefit for healthy lungs.",null],
+["x","Breathing-booster products","No evidence for herbal lung cleanses.",null]],
+news:[["Biologics reach COPD","Dupilumab (2024) and mepolizumab (2025) approved for COPD with high eosinophils, after BOREAS, NOTUS and MATINEE trials.",["NOTUS, NEJM 2024",pm("dupilumab COPD type 2 inflammation NOTUS")]],
+["First new inhaler class in 20 years","Ensifentrine (Ohtuvayre), approved June 2024, both opens airways and calms inflammation.",null]]},
+
+{id:"muscle",name:"Muscles",hook:"Your metabolic organ",h:["Muscle is medicine.","Build it after 30, keep it after 50."],
+stat:["10–20%","lower death risk from just 30 to 60 minutes of muscle-strengthening a week.",L("Momma, BJSM 2022",pm("Momma muscle-strengthening activities mortality meta-analysis 2022"))],
+bio:"Muscle clears most of the sugar from a meal, stores glycogen, and releases signalling proteins (myokines) that calm inflammation. After about 40 we lose roughly 1% of muscle a year and strength even faster. Fast weight loss, including on GLP-1 drugs, can take muscle with it unless you lift and eat protein.",
+causes:["Sitting most of the day","Low protein","Fast weight loss","Ageing","Poor sleep","Low vitamin D (if deficient)"],
+life:[["s","Lift 2 to 3 times a week","Whole-body: squat, push, pull, hinge, carry. Progress the load. Works at any age.",["WHO 2020 guideline",pm("WHO 2020 guidelines physical activity sedentary behaviour Bull")]],
+["s","Protein about 1.6 g per kg a day when training","Gains in muscle plateau around this dose; spread over 3 to 4 meals. For a 70 kg adult that is roughly 110 g a day. Check with your doctor if kidneys are affected.",["Morton, BJSM 2018",pm("Morton protein supplementation resistance training meta-analysis 2018")]],
+["m","Protect muscle while losing weight","Keep weight loss to about 0.5 to 1% a week and keep lifting.",null]],
+tx:[["m","Grip strength and chair stands as checks","Simple tests that predict health; track them twice a year.",null]],
+tests:"Grip strength, 5 chair-stand time, body composition (DEXA or bioimpedance) if available.",
+supp:[["s","Creatine monohydrate 3 to 5 g a day","With resistance training it adds lean mass and strength, including in older adults. It raises blood creatinine without harming kidneys, so tell your doctor before kidney tests.",["Meta-analysis",pm("creatine supplementation resistance training older adults meta-analysis lean mass")]],
+["m","Vitamin D","Helps only if you are deficient.",null],
+["e","HMB, BCAAs","Little extra benefit if protein intake is adequate.",null]],
+news:[["Keeping muscle on weight-loss drugs","Bimagrumab with semaglutide preserved lean mass in a 2025 phase 2 trial; other muscle-sparing drugs are in trials.",null]]},
+
+{id:"exercise",name:"Exercise",hook:"VO2max is the vital sign",h:["Fitness is the strongest","longevity signal we know."],
+stat:["13%","lower death risk for each 1 MET gain in fitness (about 3.5 ml/kg/min of VO2max).",L("Kodama, JAMA 2009",pm("Kodama cardiorespiratory fitness biomarker mortality meta-analysis JAMA 2009"))],
+bio:"Exercise trains the heart to pump more per beat, grows new capillaries and mitochondria, improves insulin sensitivity for up to 48 hours, lowers BP, and releases brain growth factors (BDNF). VO2max, how much oxygen you can use, is the summary score.",
+causes:["Desk job, long sitting","No plan or habit","Injury fear","Poor sleep, low energy"],
+life:[["s","150 to 300 min moderate or 75 to 150 min vigorous a week, plus 2 strength days","WHO 2020 guideline. More is better up to about 3 to 5 times this.",["WHO 2020",pm("WHO 2020 guidelines physical activity sedentary behaviour")]],
+["s","Walk about 7,000 steps a day","Compared with 2,000 steps, about half the risk of death in a 2025 meta-analysis; benefits level off above 7,000 to 9,000.",["Ding, Lancet Public Health 2025","https://pubmed.ncbi.nlm.nih.gov/40713949/"]],
+["m","Mix easy and hard","Most sessions easy (you can talk), plus one interval session such as 4 × 4 minutes hard with 3 minutes easy.",null],
+["m","Break up sitting","A 5-minute walk every 30 minutes lowered glucose and BP versus sitting in a crossover trial.",["Duran, MSSE 2023",pm("Duran breaking up prolonged sitting dose 2023")]]],
+tx:[["s","Exercise treats depression","Walking or jogging, yoga, strength training and dance all reduced depression in a 218-trial network meta-analysis, with effects similar to psychotherapy.",["Noetel, BMJ 2024","https://pmc.ncbi.nlm.nih.gov/articles/PMC10870815/"]]],
+tests:"Watch VO2max estimate, resting heart rate, a 12-minute run or brisk walk test.",
+supp:[["e","Caffeine before exercise","Improves performance; avoid after early afternoon for sleep.",null],
+["x","Pre-workout blends","Often contain stimulants and herbs linked to liver injury.",null]],
+news:[["Fitness is trainable at any age","VO2max can rise 10 to 20% in a few months of regular training, even in previously inactive adults.",null]]},
+
+{id:"yoga",name:"Yoga",hook:"BP, back pain, mood",h:["Yoga works best","with breath and rest included."],
+stat:["11/6","mmHg lower BP when yoga included breathing and meditation, vs about 5/4 for postures alone.",L("Wu, Eur J Prev Cardiol 2019","https://pubmed.ncbi.nlm.nih.gov/30792067/")],
+bio:"Yoga combines movement, breath control (pranayama) and deep relaxation. The slow breathing and relaxation parts shift the nervous system towards rest-and-digest, lower stress hormones and improve baroreflex sensitivity, which helps BP and HRV.",
+causes:["Stress and tension","Stiffness, back pain","Low practice consistency"],
+life:[["s","2 to 3 sessions a week, 45 to 60 minutes","Include postures, pranayama and 10 minutes of shavasana or yoga nidra.",null],
+["m","Common Yoga Protocol","A free 45-minute Ministry of AYUSH routine that suits beginners.",null]],
+tx:[["s","Lower BP","Meta-analysis of 49 trials: about 5/4 mmHg lower, about 11/6 when breathing and meditation were included.",["Hypertension meta-analysis","https://pubmed.ncbi.nlm.nih.gov/30792067/"]],
+["s","Chronic low back pain","Small to moderate gains in pain and function; recommended by the American College of Physicians.",["Cochrane 2022",pm("Cochrane yoga chronic non-specific low back pain 2022")]],
+["s","Depression","Yoga was among the most effective exercise types in the BMJ 2024 network meta-analysis.",["BMJ 2024","https://pmc.ncbi.nlm.nih.gov/articles/PMC10870815/"]],
+["m","Anxiety","Kundalini yoga beat stress education for generalised anxiety, though CBT was better.",["Simon, JAMA Psychiatry 2021",pm("Simon Kundalini yoga generalized anxiety disorder JAMA Psychiatry 2021")]],
+["m","Yoga nidra and BP","A meta-analysis found yoga nidra lowered BP in hypertension.",["Meta-analysis","https://pubmed.ncbi.nlm.nih.gov/38484438/"]]],
+tests:"Track home BP and morning HRV over 8 weeks to see your own response.",
+supp:[["x","Safety","With high BP, avoid long breath-holds, forceful kapalbhati or bhastrika, and long headstands. Avoid hot yoga if on BP medicine (dizziness).",null]],
+news:[["Studied in India","Large Indian trials are testing yoga for heart rehab (Yoga-CaRe) and diabetes prevention.",null]]},
+
+{id:"breath",name:"Breathing",hook:"5 minutes, measurable effect",h:["Slow the exhale,","calm the system."],
+stat:["5 min","of cyclic sighing a day for a month improved mood more than mindfulness meditation, in a randomised trial.",L("Balban, Cell Rep Med 2023","https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947")],
+bio:"Breathing is the one part of the autonomic system you control directly. A long exhale slows the heart through the vagus nerve. Breathing near 6 breaths a minute (resonance) makes heart rate and BP oscillate in step, which raises HRV and trains the baroreflex.",
+causes:["Fast chest breathing under stress","Mouth breathing at night","Holding tension"],
+life:[["m","Cyclic sighing, 5 minutes","Two inhales through the nose (one big, one top-up), then a long, slow exhale through the mouth. Repeat.",null],
+["s","Resonance breathing, 10 to 20 minutes","About 5.5 seconds in, 5.5 seconds out. HRV biofeedback trains this and reduces stress and anxiety in meta-analyses.",["Goessl, Psychol Med 2017",pm("Goessl heart rate variability biofeedback stress anxiety meta-analysis")]],
+["e","Box breathing 4-4-4-4, 4-7-8 at bedtime","Popular; fewer trials. Use what feels calming.",null],
+["e","Bhramari and nadi shodhana","Small Indian trials show short-term drops in heart rate and BP.",null]],
+tx:[["m","Inspiratory muscle strength training","30 breaths a day against a resistance device lowered systolic BP about 9 mmHg in 6 weeks.",["Craighead, JAHA 2021",pm("Craighead time-efficient inspiratory muscle strength training blood pressure 2021")]],
+["m","HRV biofeedback for low mood","Meta-analysis: moderate reduction in depressive symptoms.",["Pizzoli, Sci Rep 2021","https://pubmed.ncbi.nlm.nih.gov/33758260/"]]],
+tests:"Morning HRV and resting heart rate, same time each day. Look at the 4-week trend, not single days.",
+supp:[["x","Caution","Fast forceful breathing (bhastrika, Wim Hof style) can cause dizziness and is not advised with uncontrolled BP or heart disease. Never do breath-holds in water.",null]],
+news:[["Breathwork beats passive calm","The 2023 Stanford trial found exhale-focused breathing gave larger daily mood gains and lower resting breathing rate than meditation.",null]]},
+
+{id:"eyes",name:"Eyes",hook:"The retina shows BP damage",h:["Your eyes show","your blood vessels."],
+stat:["25%","less progression to advanced macular degeneration with the AREDS formula, but only in people who already have intermediate disease.",L("AREDS2, JAMA 2013",pm("AREDS2 lutein zeaxanthin omega-3 JAMA 2013"))],
+bio:"The retina is brain tissue with the body's most visible small blood vessels, so high BP and high sugar show there early. After 40 the lens stiffens (presbyopia). Glaucoma damages the optic nerve silently, often with no symptoms until late.",
+causes:["High BP and sugar","Age over 40","Smoking (macular degeneration)","Long near-work, little daylight","UV exposure","Family history of glaucoma"],
+life:[["s","Dilated eye exam every 1 to 2 years after 40","Checks eye pressure, optic nerve and retinal vessels; more often with BP or diabetes.",null],
+["s","Children: 2 hours outdoors a day","Daylight cuts new myopia in school trials.",null],
+["e","20-20-20 rule for screens","Every 20 minutes look 20 feet away for 20 seconds; eases strain.",null],
+["s","Do not smoke; wear UV-blocking sunglasses",null,null]],
+tx:[["s","Control BP","Prevents and reverses early hypertensive retinal changes.",null],
+["s","Low-dose atropine drops for children's myopia","Slows progression in RCTs (LAMP).",["LAMP trial",pm("low-concentration atropine myopia progression LAMP study")]]],
+tests:"Eye pressure, fundus photo, visual fields if glaucoma risk.",
+supp:[["s","AREDS2 vitamins only for intermediate macular degeneration","Not useful for prevention in healthy eyes.",null],
+["x","Fish oil for dry eye","No better than placebo in the DREAM trial.",["NEJM 2018",pm("DREAM omega-3 dry eye disease N Engl J Med 2018")]]],
+news:[["Drops for reading vision","Aceclidine (Vizz) approved July 2025 for presbyopia; works for up to about 10 hours.",["FDA snapshot","https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-vizz"]],
+["Fewer injections for wet AMD","Faricimab and high-dose aflibercept stretch injections to every 3 to 4 months.",null],
+["AI eye screening","AI reads retinal photos to flag diabetic and hypertensive damage.",null]]},
+
+{id:"ears",name:"Ears",hook:"Biggest dementia risk factor",h:["Hearing loss is the top","fixable dementia risk."],
+stat:["48%","slower cognitive decline with hearing aids among older adults at higher risk; no difference in the healthier group.",L("ACHIEVE, Lancet 2023",pm("Lin ACHIEVE hearing intervention cognitive decline Lancet 2023"))],
+bio:"Each inner ear has about 15,000 hair cells that turn sound into nerve signals. They do not regrow. Loud noise, age, smoking, diabetes and high BP damage them. Untreated hearing loss makes the brain work harder and isolates people socially.",
+causes:["Loud noise, earphones","Ageing","High BP, diabetes","Smoking","Some medicines (aminoglycosides, high-dose aspirin)"],
+life:[["s","60/60 rule","Earphones under 60% volume for under 60 minutes at a time (WHO safe listening).",null],
+["m","Hearing test as a baseline at 45 to 50","Repeat every few years or if you struggle in noise.",null],
+["m","Ear protection at concerts and with tools",null,null]],
+tx:[["s","Hearing aids when needed","Lancet Commission 2024 names hearing loss the largest modifiable dementia risk. Over-the-counter aids are approved in the US since 2022.",["Lancet Commission 2024",pm("Livingston dementia prevention intervention care 2024 Lancet standing Commission")]],
+["s","Tinnitus: CBT","Best evidence for reducing distress.",["Cochrane",pm("Cochrane cognitive behavioural therapy tinnitus")]]],
+tests:"Pure-tone audiogram; speech-in-noise test.",
+supp:[["x","Ginkgo and tinnitus pills","No better than placebo (Cochrane).",null]],
+news:[["Gene therapy restores hearing","Children born deaf from OTOF gene changes gained hearing after one inner-ear gene therapy dose (2024 trials).",null],
+["Bimodal tinnitus device","Lenire (tongue and sound stimulation) received FDA De Novo in 2023.",null]]},
+
+{id:"kidney",name:"Kidneys",hook:"Silent until late",h:["Kidneys fail silently.","Two tests catch it early."],
+stat:["39%","lower risk of kidney failure or death with dapagliflozin in chronic kidney disease, with or without diabetes.",L("DAPA-CKD, NEJM 2020",pm("Heerspink dapagliflozin chronic kidney disease DAPA-CKD"))],
+bio:"Two kidneys filter about 180 litres of blood a day through roughly a million filters each. They also control BP, salt and water, make the hormone for red blood cells and activate vitamin D. Damage shows first as albumin leaking into urine.",
+causes:["High BP","Diabetes","Painkillers (NSAIDs) used often","Dehydration, heat","Kidney stones","Herbal and heavy-metal products","Obesity"],
+life:[["s","Control BP and sugar","Diabetes and high BP cause about two thirds of kidney disease.",null],
+["m","Limit NSAIDs","Ibuprofen, diclofenac and similar: occasional use only, especially with BP medicine.",null],
+["m","Drink enough to keep urine pale","Especially in heat and for stone prevention.",null],
+["s","Less salt",null,null]],
+tx:[["s","SGLT2 inhibitors","Dapagliflozin and empagliflozin protect kidneys in CKD, with or without diabetes.",["EMPA-KIDNEY, NEJM 2023",pm("EMPA-KIDNEY empagliflozin chronic kidney disease")]],
+["s","Semaglutide in diabetic kidney disease","FLOW: 24% fewer major kidney events.",["NEJM 2024",pm("Perkovic semaglutide FLOW kidney outcomes type 2 diabetes")]],
+["s","ACE inhibitor or ARB if albumin is in the urine",null,null],
+["s","Finerenone for diabetic kidney disease","FIDELIO and FIGARO trials.",null]],
+tests:"eGFR and urine albumin-to-creatinine ratio (ACR) yearly if you have high BP or diabetes. Cystatin C if you use creatine or have high muscle mass.",
+supp:[["x","Creatine raises blood creatinine","It looks like lower kidney function on tests but usually is not. Tell your doctor; cystatin C clarifies.",null],
+["x","High-dose vitamin C","Raises oxalate kidney stone risk.",null],
+["x","Unregulated herbal and Ayurvedic mixes","Some contain heavy metals.",null]],
+news:[["GLP-1 label for kidneys","Semaglutide approved in January 2025 to slow kidney disease in type 2 diabetes.",null],
+["Targeted kidney drugs","Atrasentan (2025) for IgA nephropathy; APOL1 drugs in trials.",null]]},
+
+{id:"brain",name:"Brain, mood and EQ",hook:"45% of dementia is modifiable",h:["A calm mind is a trained skill.","So is EQ."],
+stat:["45%","of dementia cases could in theory be delayed or prevented by tackling 14 risk factors, including BP, hearing, inactivity, LDL and isolation.",L("Lancet Commission 2024",pm("Livingston dementia prevention 2024 Lancet Commission 14 risk factors"))],
+bio:"The prefrontal cortex is the brake on the amygdala, the brain's alarm. Chronic stress keeps the alarm on (cortisol, adrenaline), while sleep, exercise and practice strengthen the brake. Emotional intelligence is a set of skills: noticing feelings, naming them, regulating them, and reading others.",
+causes:["Chronic stress, overwork","Poor sleep","Isolation","Inactivity","Alcohol","High BP","Untreated hearing loss","Rumination"],
+life:[["s","Exercise","Treats depression as well as many therapies (BMJ 2024).",null],
+["s","Mindfulness programmes","MBSR was as good as escitalopram for anxiety in an 8-week RCT; MBCT cuts depression relapse by about 31%.",["Hoge, JAMA Psychiatry 2022",pm("Hoge mindfulness-based stress reduction escitalopram anxiety JAMA Psychiatry 2022")]],
+["m","Social connection","Strong social ties: about 50% higher odds of survival in a 148-study meta-analysis.",["Holt-Lunstad 2010",pm("Holt-Lunstad social relationships mortality risk meta-analytic review 2010")]],
+["s","Control BP","Intensive BP control lowered mild cognitive impairment in SPRINT MIND.",["JAMA 2019",pm("SPRINT MIND intensive blood pressure mild cognitive impairment JAMA 2019")]]],
+tx:[["m","EQ can be trained","Meta-analysis: training programmes raised emotional intelligence by a moderate amount (g about 0.6).",["Mattingly and Kraiger 2019","https://digitalcommons.memphis.edu/facpubs/11930"]],
+["m","Name it to tame it","Putting a feeling into words (affect labelling) reduces amygdala activity on brain scans.",["Lieberman 2007",pm("Lieberman putting feelings into words affect labeling amygdala")]],
+["s","Reappraisal over suppression","Reframing a situation lowers distress; bottling up raises physiological stress.",null],
+["m","Daily EQ drill","Pause, one long exhale, name the feeling, ask what the other person needs, then respond.",null],
+["s","CBT and psychotherapy","First-line for depression and anxiety.",null]],
+tests:"PHQ-9 (mood) and GAD-7 (anxiety) questionnaires; free and quick to self-check.",
+supp:[["m","Omega-3 (EPA-rich) as an add-on for depression","Small benefit in meta-analyses.",null],
+["x","Ashwagandha","Lowers stress in small trials, but linked to liver injury. Avoid with raised ALT.",null],
+["x","St John's wort","Interacts with many medicines.",null],
+["e","Saffron, L-theanine","Small short trials only.",null]],
+news:[["Alzheimer drugs and blood tests","Lecanemab and donanemab slow early Alzheimer's by about 27 to 35%; the first Alzheimer blood test was cleared in May 2025.",null],
+["Semaglutide failed for Alzheimer's","EVOKE trials, November 2025: no slowing of decline.",["Alzheimer Europe","https://www.alzheimer-europe.org/news/results-evoke-and-evoke-trials-show-no-effect-oral-semaglutide-ad-progression"]]]},
+
+{id:"sleep",name:"Sleep",hook:"The base of everything",h:["Sleep resets the brain,","the BP and the mood."],
+stat:["60%","more amygdala (alarm) reactivity after one night without sleep.",L("Yoo, Curr Biol 2007",pm("Yoo human emotional brain without sleep prefrontal amygdala disconnect 2007"))],
+bio:"Sleep runs in about 90-minute cycles. Deep sleep restores the body and clears brain waste; REM sleep processes emotions. A master clock set by morning light controls the timing. Poor sleep raises BP, appetite, inflammation and emotional reactivity, and lowers HRV.",
+causes:["Irregular bedtimes","Late screens and bright light","Caffeine after noon","Alcohol","Stress and rumination","Sleep apnea","Late heavy meals"],
+life:[["m","Same wake time every day","Sleep regularity predicted mortality better than duration in UK Biobank.",["Windred, Sleep 2024",pm("Windred sleep regularity mortality UK Biobank Sleep 2024")]],
+["m","Morning daylight, dim evenings","10 to 20 minutes outdoors early; dim lights 2 hours before bed.",null],
+["m","Caffeine cut-off 8 to 10 hours before bed",null,null],
+["m","Cool, dark, quiet bedroom",null,null]],
+tx:[["s","CBT for insomnia (CBT-I)","First-line ahead of sleeping pills (American College of Physicians). Works in apps too.",["ACP guideline 2016",pm("Qaseem management chronic insomnia disorder adults ACP guideline 2016")]],
+["s","Check for sleep apnea","Common in people with high BP, even when slim. STOP-BANG questionnaire, then a home sleep test. CPAP lowers BP a little and improves energy.",null],
+["s","Tirzepatide for apnea with obesity","FDA approved December 2024 after SURMOUNT-OSA.",["NEJM 2024",pm("Malhotra tirzepatide obstructive sleep apnea obesity SURMOUNT-OSA")]]],
+tests:"STOP-BANG; watch sleep duration and consistency; home sleep test if snoring or unrefreshing sleep.",
+supp:[["m","Melatonin 0.5 to 3 mg","Helps jet lag and late body clock; small effect for insomnia.",null],
+["e","Magnesium","Weak evidence.",null],
+["x","Long-term sleeping pills","Z-drugs and benzodiazepines: falls, dependence. Orexin blockers (daridorexant, lemborexant) are newer options.",null]],
+news:[["Apnea pill trials","AD109 (aroxybutynin plus atomoxetine) met goals in phase 3 trials in 2025.",null]]},
+
+{id:"metabolic",name:"Metabolic health",hook:"Diabetes, weight, lipids",h:["Insulin resistance","is the common root."],
+stat:["58%","fewer new cases of diabetes with lifestyle change (7% weight loss plus 150 min activity) in the Diabetes Prevention Program.",L("NEJM 2002",pm("Knowler reduction incidence type 2 diabetes lifestyle intervention metformin 2002"))],
+bio:"When fat spills over into liver, muscle and pancreas, cells stop responding well to insulin. The pancreas works harder until it cannot keep up. South Asians reach this point at lower body weight, so Asian cut-offs are lower: BMI 23 is overweight and waist above 90 cm (men) is high.",
+causes:["Belly fat","Ultra-processed food, sugary drinks","Inactivity","Poor sleep","Stress","Genes and South Asian heritage"],
+life:[["s","Weight loss 5 to 15%","DiRECT: 46% of people with type 2 diabetes reached remission at one year after about 15 kg loss.",["Lean, Lancet 2018",pm("Lean primary care-led weight management remission type 2 diabetes DiRECT")]],
+["s","Fibre 25 to 30 g a day","Linked to 15 to 30% less heart disease, diabetes and death (Lancet 2019).",["Reynolds, Lancet 2019",pm("Reynolds carbohydrate quality human health systematic reviews meta-analyses Lancet 2019")]],
+["m","Time-restricted eating","Works about as well as plain calorie cutting, not better.",["Liu, NEJM 2022",pm("Liu calorie restriction with or without time-restricted eating NEJM 2022")]],
+["s","Walk after meals","10 to 15 minutes blunts the sugar spike.",null]],
+tx:[["s","Tirzepatide","20.2% weight loss vs 13.7% for semaglutide head to head (SURMOUNT-5).",["NEJM 2025",pm("tirzepatide versus semaglutide obesity SURMOUNT-5")]],
+["s","Metformin, SGLT2 inhibitors, GLP-1 drugs","Chosen by your doctor by heart, kidney and weight needs.",null]],
+tests:"HbA1c, fasting glucose, lipids, waist size, liver enzymes.",
+supp:[["m","Psyllium","Lowers LDL and blood sugar modestly.",null],
+["e","Berberine","Small sugar drop; interacts with medicines.",null],
+["e","Cinnamon, apple cider vinegar","Inconsistent results.",null]],
+news:[["First GLP-1 pill for obesity","Orforglipron (Foundayo) approved April 2026; no fasting rules.",["Healio 2026","https://www.healio.com/news/endocrinology/20260401/fda-approves-orforglipron-an-oral-glp1-for-adults-with-obesity"]],
+["Triple agonist","Retatrutide: up to about 30% average weight loss in TRIUMPH-1 (May 2026), and beat tirzepatide head to head (December 2026).",["AJMC","https://ajmc.com/view/retatrutide-achieves-up-to-30-3-average-weight-loss-in-phase-3-triumph-1-trial"]]]}
+];
+const nameOf=Object.fromEntries(S.map(s=>[s.id,s.name]));
+const tcls=["t0","t1","t2"];
+document.getElementById("tiles").innerHTML=S.map((s,i)=>`<a class="tile ${tcls[i%3]}" href="#${s.id}"><span class="n">${i+1}</span><b>${s.name}</b><small>${s.hook}</small></a>`).join("");
+const EV={s:"Strong",m:"Moderate",e:"Early",x:"Caution"};
+const li=(it,ev=true)=>{const [e,t,d,l]=it;return `<li data-ev="${e}">${ev?`<span class="ev ${e}">${EV[e]}</span> `:""}<b>${t}</b>${d||l?`<span class="d">${d||""}${l?` ${L(l[0],l[1])}`:""}</span>`:""}</li>`};
+const nli=n=>`<li data-ev="new"><b>${n[0]}</b><span class="d">${n[1]}${n[2]?` ${L(n[2][0],n[2][1])}`:""}</span></li>`;
+document.getElementById("main").innerHTML=S.map((s,i)=>`<section class="sec band" id="${s.id}"><div class="wrap">
+<div class="hd"><div><div class="lab"><i>${i+1}</i>${s.name}</div><h2>${s.h[0]}<span>${s.h[1]}</span></h2></div>
+<div class="stat"><div class="big">${s.stat[0]}</div><p>${s.stat[1]} ${s.stat[2]}</p></div></div>
+<div class="grid">
+<div class="box"><h3>The biology</h3><p>${s.bio}</p></div>
+<div class="box"><h3 class="r">Root causes</h3><div class="chips">${s.causes.map(c=>`<span>${c}</span>`).join("")}</div><h3 style="margin-top:16px">Tests to know</h3><p>${s.tests}</p></div>
+<div class="box"><h3>Lifestyle first</h3><ul class="it">${s.life.map(x=>li(x)).join("")}</ul></div>
+<div class="box"><h3>Treatment evidence</h3><ul class="it">${s.tx.map(x=>li(x)).join("")}</ul></div>
+<div class="box warn"><h3 class="r">Supplements and cautions</h3><ul class="it">${s.supp.map(x=>li(x)).join("")}</ul></div>
+<div class="box new"><h3>New in 2024–2026</h3><ul class="it">${s.news.map(nli).join("")}</ul></div>
+</div><p><a class="top-a" href="#essentials">Back to top</a></p></div></section>`).join("");
+const q=document.getElementById("q"),fl=document.getElementById("fl"),cnt=document.getElementById("count"),none=document.getElementById("none");
+let F="all";
+const apply=()=>{const t=q.value.trim().toLowerCase();let shown=0,secs=0;
+for(const sec of document.querySelectorAll(".sec")){let any=0;
+for(const box of sec.querySelectorAll(".box")){const items=box.querySelectorAll("li");
+if(items.length){let n=0;for(const x of items){const okF=F==="all"||x.dataset.ev===F;const okT=!t||x.textContent.toLowerCase().includes(t)||(sec.querySelector(".lab").textContent.toLowerCase().includes(t));const ok=okF&&okT;x.classList.toggle("hidden",!ok);if(ok)n++}box.classList.toggle("hidden",!n);any+=n;shown+=n}
+else{const ok=F==="all"&&(!t||box.textContent.toLowerCase().includes(t)||sec.querySelector(".lab").textContent.toLowerCase().includes(t));box.classList.toggle("hidden",!ok);if(ok)any++}}
+sec.classList.toggle("hidden",!any);if(any)secs++}
+for(const x of document.querySelectorAll("[data-x]")){const ok=F==="all"&&(!t||x.textContent.toLowerCase().includes(t));x.classList.toggle("hidden",!ok);if(ok&&t)secs++}
+none.classList.toggle("hidden",secs>0);cnt.textContent=(t||F!=="all")?`${shown} findings in ${secs} sections`:"";};
+q.addEventListener("input",apply);
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F=b.dataset.f;for(const x of fl.children)x.setAttribute("aria-pressed",x===b);apply()});
+}
+</script>
+</body>
+</html>
